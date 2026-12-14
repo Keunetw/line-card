@@ -64,19 +64,22 @@ card1 = {
                            "startColor": "#111111", "endColor": "#11111100"}),
         ], paddingAll="0px"),
         box("vertical", [
-            {"type": "text", "wrap": True, "size": "md", "weight": "bold", "color": "#FFFFFF",
-             "contents": [
-                 {"type": "span", "text": "幫設計師放大價值，\n"},
-                 {"type": "span", "text": "從沙龍產品到流行趨勢", "color": GOLD},
-                 {"type": "span", "text": "，\n美業陪跑成長。"}]},
-            box("horizontal", [stat("35+", "年", "深耕髮品"), stat("3", "大", "專業髮品"),
-                               stat("90+", "國", "肯葳全球")], spacing="sm", margin="lg"),
-            box("vertical", [btn("認識百年肯葳", LINKS["keune"], light=True)], margin="lg"),
+            box("vertical", [
+                {"type": "text", "wrap": True, "size": "md", "weight": "bold", "color": "#FFFFFF",
+                 "contents": [
+                     {"type": "span", "text": "幫設計師放大價值，\n"},
+                     {"type": "span", "text": "從沙龍產品到流行趨勢", "color": GOLD},
+                     {"type": "span", "text": "，\n美業陪跑成長。"}]},
+                box("horizontal", [stat("35+", "年", "深耕髮品"), stat("3", "大", "專業髮品"),
+                                   stat("90+", "國", "肯葳全球")], spacing="sm", margin="lg"),
+            ]),
             {"type": "text", "wrap": True, "size": "xxs", "align": "center", "color": "#8A8A8A",
-             "margin": "md", "contents": [{"type": "span", "text": "往右滑看更多 "},
+             "margin": "lg", "contents": [{"type": "span", "text": "往右滑看更多 "},
                                           {"type": "span", "text": "›››", "color": GOLD}]},
-        ], paddingAll="16px", paddingTop="10px"),
+        ], paddingAll="16px", paddingTop="10px", paddingBottom="0px", flex=1, justifyContent="space-between"),
     ], paddingAll="0px", backgroundColor="#111111"),
+    "footer": box("vertical", [btn("認識百年肯葳", LINKS["keune"], light=True)],
+                  paddingAll="14px", backgroundColor="#111111"),
 }
 
 # ---- card 2
