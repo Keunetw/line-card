@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amanda｜得鈊國際 電子名片</title>
+<style>
+body{margin:0;background:#111;color:#e6e6e6;font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid #fff}
+h1{font-size:24px;margin:16px 0 4px;color:#fff;font-weight:600}
+p{margin:0;color:#a8a8a8;font-size:14px}
+button{margin-top:28px;border:0;border-radius:2px;background:#fff;color:#111;font:inherit;font-weight:700;padding:14px 36px;min-height:48px;cursor:pointer}
+#st{margin-top:16px;min-height:1.6em;color:#d6c3a5;font-size:14px}
+</style></head><body>
+<main>
+ <img src="img/hero.jpg" alt="Amanda">
+ <h1>Amanda Sung</h1>
+ <p>得鈊國際｜行銷長</p>
+ <button id="go" disabled>選好友，送出名片</button>
+ <div id="st">載入中…</div>
+</main>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const st=document.getElementById('st'),go=document.getElementById('go');
+const say=t=>{st.textContent=t};
+async function send(){
+  go.disabled=true;
+  try{
+    const msg=await fetch('flex.json',{cache:'no-store'}).then(r=>r.json());
+    if(!liff.isApiAvailable('shareTargetPicker')){say('這個環境不能選好友，請用手機 LINE 打開這個連結。');go.disabled=false;return}
+    const res=await liff.shareTargetPicker([msg],{isMultiple:true});
+    say(res?'已送出，謝謝！':'沒有送出。');
+  }catch(e){say('送出失敗：'+(e.message||e))}
+  go.disabled=false;
+}
+(async()=>{
+  if(!window.LIFF_ID||LIFF_ID.startsWith('請填')){say('還沒設定 LIFF ID（config.js）');return}
+  try{
+    await liff.init({liffId:LIFF_ID});
+    if(!liff.isLoggedIn()){liff.login({redirectUri:location.href});return}
+    go.disabled=false;say('');
+    go.addEventListener('click',send);
+  }catch(e){say('LIFF 初始化失敗：'+(e.message||e))}
+})();
+}
+</script>
+</body></html>
