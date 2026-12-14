@@ -158,6 +158,20 @@ card4 = {
     "footer": box("vertical", [btn("找我聊聊｜Threads 脆上見", LINKS["threads"])], paddingAll="14px"),
 }
 
+# 卡 2–4 加淡金色邊框：LINE 的卡片本身不能加框，所以把上中下三段包進一個有框的方塊
+BORDER = "#E3D3B5"
+def framed(card):
+    head, body, foot = card.pop("header"), card.pop("body"), card.pop("footer")
+    body["flex"] = 1
+    card["body"] = box("vertical", [
+        box("vertical", [head, body, foot], borderWidth="2px", borderColor=BORDER,
+            cornerRadius="17px", flex=1, backgroundColor="#FFFFFF"),
+    ], paddingAll="0px")
+    return card
+
+for c in (card2, card3, card4):
+    framed(c)
+
 msg = {"type": "flex", "altText": "Amanda｜得鈊國際 電子名片",
        "contents": {"type": "carousel", "contents": [card1, card2, card3, card4]}}
 json.dump(msg, open(os.path.join(OUT, "flex.json"), "w"), ensure_ascii=False, indent=1)
